@@ -20,5 +20,4 @@ def ocr_pdf_from_bytes(pdf_bytes: bytes) -> str:
         full_text += pytesseract.image_to_string(image, lang="ell+eng")
         full_text += "\n"
 
-    print(full_text)
     return full_text.strip()

@@ -32,8 +32,6 @@ def fetch_aade_data(url: str) -> dict:
         else:
             value = cols[1].get_text(strip=True)
 
-        print(f"{key}: {value}")
-
         data[key] = value
 
     return map_aade_fields(data)

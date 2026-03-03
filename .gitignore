@@ -1,0 +1,90 @@
+# Python
+# -------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Distribution / packaging
+# ----------------------
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+.egg-info/
+.installed.cfg
+.egg
+MANIFEST
+
+# PyInstaller
+# -----------
+.manifest
+.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.
+.cache
+pytest_cache/
+nosetests.xml
+coverage.xml
+.cover
+
+# Jupyter
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# Environment Variables
+.env
+.env.*
+
+# Database
+*.sqlite3
+*.db
+
+# MinIO / Local Storage
+minio-data/
+uploads/
+
+# Alembic
+alembic/versions/*.pyc
+
+# Misc
+.swp
+.swo
+

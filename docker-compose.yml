@@ -5,16 +5,19 @@ services:
   api:
     build: .
     command: >
-      sh -c "./wait-for-db.sh db alembic upgrade head &&
+      sh -c "alembic upgrade head &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     volumes:
       - .:/app
     ports:
       - "8000:8000"
     depends_on:
-      - db
-      - redis
-      - minio
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_healthy
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/invoices
       REDIS_URL: redis://redis:6379/0
@@ -26,13 +29,16 @@ services:
   worker:
     build: .
     command: >
-      sh -c "./wait-for-db.sh db celery -A app.tasks worker --loglevel=info"
+      sh -c "celery -A app.tasks worker --loglevel=info"
     volumes:
       - .:/app
     depends_on:
-      - db
-      - redis
-      - minio
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_healthy
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/invoices
       REDIS_URL: redis://redis:6379/0
@@ -51,6 +57,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7
@@ -64,6 +75,11 @@ services:
     ports:
       - "9000:9000"
       - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
       
 volumes:
   pgdata:
